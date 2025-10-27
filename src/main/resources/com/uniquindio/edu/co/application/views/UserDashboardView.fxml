@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.uniquindio.edu.co.application.controllers.UserDashboardController">
+   <children>
+      <Button fx:id="logoutButton" layoutX="690.0" layoutY="10.0" onAction="#handleLogout" prefHeight="30.0" prefWidth="110.0" text="Cerrar Sesión" />
+      <TabPane fx:id="mainTabPane" layoutY="50.0" prefHeight="550.0" prefWidth="800.0" tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="50.0">
+        <tabs>
+          <Tab fx:id="homeTab" text="Inicio">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                 <children>
+                    <Label fx:id="welcomeLabel" layoutX="14.0" layoutY="14.0" text="Bienvenido" />
+                    <Label layoutX="14.0" layoutY="60.0" text="Total Envíos:" />
+                    <Label fx:id="totalShipmentsLabel" layoutX="120.0" layoutY="60.0" text="0" />
+                    <Label layoutX="14.0" layoutY="90.0" text="Pendientes:" />
+                    <Label fx:id="pendingShipmentsLabel" layoutX="120.0" layoutY="90.0" text="0" />
+                    <Label layoutX="14.0" layoutY="120.0" text="Entregados:" />
+                    <Label fx:id="deliveredShipmentsLabel" layoutX="120.0" layoutY="120.0" text="0" />
+                 </children>
+              </AnchorPane>
+            </content>
+          </Tab>
+          <Tab fx:id="shipmentsTab" text="Envíos">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                 <children>
+                    <TableView fx:id="shipmentsTable" layoutX="14.0" layoutY="14.0" prefHeight="500.0" prefWidth="772.0">
+                      <columns>
+                        <TableColumn fx:id="idColumn" prefWidth="150.0" text="ID" />
+                        <TableColumn fx:id="statusColumn" prefWidth="150.0" text="Estado" />
+                        <TableColumn fx:id="originColumn" prefWidth="200.0" text="Origen" />
+                        <TableColumn fx:id="destinationColumn" prefWidth="200.0" text="Destino" />
+                      </columns>
+                    </TableView>
+                    <Button layoutX="14.0" layoutY="530.0" onAction="#handleCancelShipment" text="Cancelar Envío" />
+                 </children>
+              </AnchorPane>
+            </content>
+          </Tab>
+          <Tab fx:id="createShipmentTab" text="Crear Envío">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                 <children>
+                    <Label layoutX="14.0" layoutY="14.0" text="Peso (kg):" />
+                    <TextField fx:id="weightField" layoutX="120.0" layoutY="10.0" prefWidth="200.0" />
+                    <Label layoutX="14.0" layoutY="50.0" text="Alto (cm):" />
+                    <TextField fx:id="lengthField" layoutX="120.0" layoutY="46.0" prefWidth="200.0" />
+                    <Label layoutX="14.0" layoutY="86.0" text="Ancho (cm):" />
+                    <TextField fx:id="widthField" layoutX="120.0" layoutY="82.0" prefWidth="200.0" />
+                    <Label layoutX="14.0" layoutY="122.0" text="Largo (cm):" />
+                    <TextField fx:id="heightField" layoutX="120.0" layoutY="118.0" prefWidth="200.0" />
+                    <ComboBox fx:id="originCombo" layoutX="14.0" layoutY="160.0" prefWidth="200.0" promptText="Origen" />
+                    <ComboBox fx:id="destinationCombo" layoutX="230.0" layoutY="160.0" prefWidth="200.0" promptText="Destino" />
+                    <CheckBox fx:id="priorityCheckbox" layoutX="14.0" layoutY="210.0" text="Prioritario" />
+                    <CheckBox fx:id="insuranceCheckbox" layoutX="14.0" layoutY="240.0" text="Seguro" />
+                    <Label fx:id="quoteLabel" layoutX="14.0" layoutY="280.0" text="Cotización: $" />
+                    <Button fx:id="calculateButton" layoutX="14.0" layoutY="310.0" onAction="#handleCalculateQuote" text="Cotizar" />
+                    <Button fx:id="createButton" layoutX="120.0" layoutY="310.0" onAction="#handleCreateShipment" text="Crear Envío" />
+                 </children>
+              </AnchorPane>
+            </content>
+          </Tab>
+          <Tab fx:id="profileTab" text="Perfil">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                 <children>
+                    <Label layoutX="14.0" layoutY="14.0" text="Nombre:" />
+                    <TextField fx:id="profileNameField" layoutX="100.0" layoutY="10.0" prefWidth="300.0" />
+                    <Label layoutX="14.0" layoutY="50.0" text="Email:" />
+                    <TextField fx:id="profileEmailField" layoutX="100.0" layoutY="46.0" prefWidth="300.0" />
+                    <Label layoutX="14.0" layoutY="86.0" text="Teléfono:" />
+                    <TextField fx:id="profilePhoneField" layoutX="100.0" layoutY="82.0" prefWidth="300.0" />
+                    <Button layoutX="430.0" layoutY="82.0" onAction="#handleUpdateProfile" text="Actualizar" />
+                    <Label layoutX="14.0" layoutY="130.0" text="Nueva Dirección" />
+                    <TextField fx:id="newAddressAliasField" layoutX="120.0" layoutY="126.0" prefWidth="150.0" promptText="Alias" />
+                    <TextField fx:id="newAddressStreetField" layoutX="280.0" layoutY="126.0" prefWidth="300.0" promptText="Calle" />
+                    <TextField fx:id="newAddressCityField" layoutX="590.0" layoutY="126.0" prefWidth="150.0" promptText="Ciudad" />
+                    <Button layoutX="750.0" layoutY="126.0" onAction="#handleAddAddress" text="Agregar" />
+                    <ListView fx:id="addressesList" layoutX="14.0" layoutY="170.0" prefHeight="370.0" prefWidth="772.0" />
+                 </children>
+              </AnchorPane>
+            </content>
+          </Tab>
+        </tabs>
+      </TabPane>
+   </children>
+</AnchorPane>

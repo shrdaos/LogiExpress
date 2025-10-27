@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.uniquindio.edu.co.application.controllers.AdminDashboardController">
+   <children>
+      <Button fx:id="logoutButton" layoutX="790.0" layoutY="10.0" onAction="#handleLogout" prefHeight="30.0" prefWidth="110.0" text="Cerrar Sesión" />
+      <TabPane fx:id="mainTabPane" layoutY="50.0" prefHeight="550.0" prefWidth="900.0" tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="50.0">
+        <tabs>
+          <Tab fx:id="dashboardTab" text="Dashboard">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                 <children>
+                    <Label layoutX="14.0" layoutY="14.0" text="Total Usuarios:" />
+                    <Label fx:id="totalUsersLabel" layoutX="200.0" layoutY="14.0" text="0" />
+                    <Label layoutX="14.0" layoutY="50.0" text="Total Repartidores:" />
+                    <Label fx:id="totalCouriersLabel" layoutX="200.0" layoutY="50.0" text="0" />
+                    <Label layoutX="14.0" layoutY="86.0" text="Total Envíos:" />
+                    <Label fx:id="totalShipmentsLabel" layoutX="200.0" layoutY="86.0" text="0" />
+                    <Label layoutX="14.0" layoutY="122.0" text="Repartidores Activos:" />
+                    <Label fx:id="activeCouriersLabel" layoutX="200.0" layoutY="122.0" text="0" />
+                 </children>
+              </AnchorPane>
+            </content>
+          </Tab>
+          <Tab fx:id="usersTab" text="Usuarios">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                 <children>
+                    <TableView fx:id="usersTable" layoutX="14.0" layoutY="14.0" prefHeight="350.0" prefWidth="872.0">
+                      <columns>
+                        <TableColumn fx:id="userIdColumn" prefWidth="150.0" text="ID" />
+                        <TableColumn fx:id="userNameColumn" prefWidth="300.0" text="Nombre" />
+                        <TableColumn fx:id="userEmailColumn" prefWidth="250.0" text="Email" />
+                      </columns>
+                    </TableView>
+                    <Label layoutX="14.0" layoutY="380.0" text="Nuevo Usuario:" />
+                    <TextField fx:id="newUserNameField" layoutX="120.0" layoutY="376.0" prefWidth="200.0" promptText="Nombre" />
+                    <TextField fx:id="newUserEmailField" layoutX="330.0" layoutY="376.0" prefWidth="200.0" promptText="Email" />
+                    <TextField fx:id="newUserPhoneField" layoutX="540.0" layoutY="376.0" prefWidth="150.0" promptText="Teléfono" />
+                    <TextField fx:id="newUserPasswordField" layoutX="700.0" layoutY="376.0" prefWidth="100.0" promptText="Password" />
+                    <Button layoutX="810.0" layoutY="376.0" onAction="#handleCreateUser" text="Crear" />
+                    <Button layoutX="14.0" layoutY="430.0" onAction="#handleDeleteUser" text="Eliminar Usuario" />
+                 </children>
+              </AnchorPane>
+            </content>
+          </Tab>
+          <Tab fx:id="couriersTab" text="Repartidores">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                 <children>
+                    <TableView fx:id="couriersTable" layoutX="14.0" layoutY="14.0" prefHeight="350.0" prefWidth="872.0">
+                      <columns>
+                        <TableColumn fx:id="courierIdColumn" prefWidth="150.0" text="ID" />
+                        <TableColumn fx:id="courierNameColumn" prefWidth="250.0" text="Nombre" />
+                        <TableColumn fx:id="courierStatusColumn" prefWidth="150.0" text="Estado" />
+                        <TableColumn fx:id="courierZoneColumn" prefWidth="200.0" text="Zona" />
+                      </columns>
+                    </TableView>
+                    <Label layoutX="14.0" layoutY="380.0" text="Nuevo Repartidor:" />
+                    <TextField fx:id="newCourierNameField" layoutX="140.0" layoutY="376.0" prefWidth="180.0" promptText="Nombre" />
+                    <TextField fx:id="newCourierDocField" layoutX="330.0" layoutY="376.0" prefWidth="120.0" promptText="Documento" />
+                    <TextField fx:id="newCourierPhoneField" layoutX="460.0" layoutY="376.0" prefWidth="130.0" promptText="Teléfono" />
+                    <TextField fx:id="newCourierZoneField" layoutX="600.0" layoutY="376.0" prefWidth="150.0" promptText="Zona" />
+                    <Button layoutX="760.0" layoutY="376.0" onAction="#handleCreateCourier" text="Crear" />
+                 </children>
+              </AnchorPane>
+            </content>
+          </Tab>
+          <Tab fx:id="shipmentsTab" text="Envíos">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                 <children>
+                    <TableView fx:id="adminShipmentsTable" layoutX="14.0" layoutY="14.0" prefHeight="350.0" prefWidth="872.0">
+                      <columns>
+                        <TableColumn fx:id="shipmentIdColumn" prefWidth="200.0" text="ID Envío" />
+                        <TableColumn fx:id="shipmentStatusColumn" prefWidth="150.0" text="Estado" />
+                        <TableColumn fx:id="shipmentCourierColumn" prefWidth="200.0" text="Repartidor" />
+                      </columns>
+                    </TableView>
+                    <Label layoutX="14.0" layoutY="380.0" text="Asignar Repartidor:" />
+                    <ComboBox fx:id="shipmentSelectCombo" layoutX="140.0" layoutY="376.0" prefWidth="250.0" promptText="Seleccionar Envío" />
+                    <ComboBox fx:id="courierSelectCombo" layoutX="400.0" layoutY="376.0" prefWidth="250.0" promptText="Seleccionar Repartidor" />
+                    <Button layoutX="660.0" layoutY="376.0" onAction="#handleAssignCourier" text="Asignar" />
+                    <Button layoutX="14.0" layoutY="430.0" onAction="#handleUpdateShipmentStatus" text="Actualizar Estado" />
+                 </children>
+              </AnchorPane>
+            </content>
+          </Tab>
+          <Tab fx:id="metricsTab" text="Métricas">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                 <children>
+                    <Label layoutX="14.0" layoutY="14.0" text="Estados de Envío:" />
+                    <PieChart fx:id="statusChart" layoutX="14.0" layoutY="40.0" prefHeight="450.0" prefWidth="400.0" />
+                    <BarChart fx:id="shipmentsChart" layoutX="430.0" layoutY="40.0" prefHeight="450.0" prefWidth="450.0">
+                      <xAxis>
+                        <CategoryAxis />
+                      </xAxis>
+                      <yAxis>
+                        <NumberAxis />
+                      </yAxis>
+                    </BarChart>
+                 </children>
+              </AnchorPane>
+            </content>
+          </Tab>
+        </tabs>
+      </TabPane>
+   </children>
+</AnchorPane>
+

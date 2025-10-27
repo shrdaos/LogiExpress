@@ -72,7 +72,7 @@
                     </execution>
                 </executions>
                 <configuration>
-                    <mainClass>com.uniquindio.edu.co.application.App</mainClass>
+                    <mainClass>com.uniquindio.edu.co.application.CourierApp</mainClass>
                 </configuration>
             </plugin>
 

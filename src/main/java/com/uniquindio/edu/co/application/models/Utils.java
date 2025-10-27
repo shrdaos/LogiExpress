@@ -28,6 +28,13 @@ public class Utils {
 		alert.setContentText(content);
 		alert.showAndWait   ();
 	}
+	public static void showInfoMessage(String header,String content) {
+		Alert alert = new Alert(AlertType.INFORMATION);
+		alert.setTitle      ("Información");
+		alert.setHeaderText (header);
+		alert.setContentText(content);
+		alert.showAndWait   ();
+	}
 	public static void showSimpleMessage(String title, String header, String content, AlertType alertType) {
 
 		Alert alert = new Alert(alertType);
